@@ -1,12 +1,12 @@
-import { fetchTopHeadlines } from '@/lib/newsapi'
+import { fetchTopHeadlines, NewsArticle } from '@/lib/newsapi'
 import Hero from '@/components/Hero'
 import NewsGrid from '@/components/NewsGrid'
 import ErrorBoundary from '@/components/ErrorBoundary'
 
 export default async function HomePage() {
-  let articles = []
-  let error = null
-  let errorDetails = null
+  let articles: NewsArticle[] = []
+  let error: string | null = null
+  let errorDetails: string | null = null
 
   try {
     const response = await fetchTopHeadlines()
@@ -19,7 +19,7 @@ export default async function HomePage() {
     }
   } catch (err) {
     error = err instanceof Error ? err.message : 'Failed to load news'
-    errorDetails = err instanceof Error ? err.stack : String(err)
+    errorDetails = err instanceof Error ? (err.stack || null) : String(err)
     console.error('Error loading news:', err)
   }
 
